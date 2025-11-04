@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ITPLE - Instituto de Tecnología y Educación</title>
+
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" as="style">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" as="style">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'">
+
+    <noscript>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    </noscript>
+
+    <style>
+        :root {
+            --primary-color: #5d9cec;
+            --secondary-color: #FF7043;
+            --background-dark: #0f0f0f; 
+            --card-dark: #1e1e1e;
+            --text-dark: #ffffff;
+            --text-muted: #aaaaaa;
+            --border-radius-lg: 12px;
+            --shadow-deep: 0 5px 15px rgba(0, 0, 0, 0.5);
+            --header-height: 70px;
+            --section-highlight: #1a1a1a; 
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--background-dark);
+            color: var(--text-dark);
+        }
+
+        /* ----------------------------------- */
+        /* --- ESTRUCTURA DE PÁGINA ÚNICA (SPA) --- */
+        /* ----------------------------------- */
+        
+        .page-content {
+            display: none; 
+            padding-top: var(--header-height);
+            min-height: calc(100vh - var(--header-height)); 
+            align-items: center;
+            justify-content: flex-start;
+            flex-direction: column;
+            text-align: center;
+            box-sizing: border-box;
+        }
+        
+        .page-content.active {
+            display: flex;
+        }
+        
+        .content-area {
+            max-width: 1100px;
+            width: 100%;
+            padding: 40px 5%; 
+            box-sizing: border-box;
+        }
+        
+        #page-nosotros {
+            background-color: var(--section-highlight);
+        }
+
+        /* ----------------------------------- */
+        /* --- HEADER Y NAVEGACIÓN --- */
+        /* ----------------------------------- */
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background-color: var(--card-dark);
+            box-shadow: var(--shadow-deep);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: var(--header-height);
+            box-sizing: border-box;
+        }
+
+        .logo h1 { margin: 0; font-size: 1.8em; color: var(--primary-color); font-weight: 800; }
+        nav a { color: var(--text-dark); text-decoration: none; font-weight: 600; margin-left: 30px; transition: color 0.3s; padding-bottom: 5px; border-bottom: 2px solid transparent; }
+        nav a:hover, nav a.active { color: var(--primary-color); border-bottom: 2px solid var(--secondary-color); }
+        
+        /* ----------------------------------- */
+        /* --- ESTILOS DE PÁGINAS INTERNAS --- */
+        /* ----------------------------------- */
+
+        /* INICIO (HERO) - IMAGEN EDUCATIVA CLARA CON CAPA DE COLOR SUTIL */
+        #page-inicio {
+            min-height: 100vh;
+            padding-top: 0;
+            justify-content: space-between; 
+            border-bottom: 5px solid var(--primary-color);
+            overflow: hidden; 
+            position: relative;
+        }
+
+        /* Capa con la IMAGEN MÁS CLARA, overlay de color y efectos de Zoom */
+        #page-inicio::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1; 
+            
+            /* IMAGEN DE FONDO PERSONALIZADA ACTUALIZADA */
+            background: 
+                linear-gradient(to bottom right, rgba(93, 156, 236, 0.2), rgba(255, 112, 67, 0.2)), /* Overlay azul/naranja muy sutil */
+                url('image_9f0fc3.jpg') no-repeat center center/cover; /* <<< NUEVA RUTA DE LA IMAGEN */
+            
+            filter: blur(0px); /* Sin desenfoque */
+            transform: scale(1.03);
+            transition: transform 10s ease-out; 
+        }
+        
+        #page-inicio:hover::before {
+            transform: scale(1.00); 
+        }
+
+        .hero-content {
+            position: relative; 
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            margin-top: var(--header-height); 
+            flex-grow: 1; 
+        }
+        
+        /* TÍTULO MODERNO Y LUMINOSO */
+        .hero-content h2 { 
+            font-size: 3.5em; 
+            font-weight: 800; 
+            margin-bottom: 10px; 
+            color: var(--text-dark); 
+            text-shadow: 0 0 10px rgba(93, 156, 236, 0.9), 0 0 20px rgba(0,0,0,0.7); /* Sombra más fuerte para contraste */
+        }
+        .hero-content p { font-size: 1.5em; color: var(--text-dark); /* Texto más blanco para mejor contraste */ max-width: 800px; margin: 0 auto 40px; }
+        
+        /* Botón CTA */
+        .btn-cta { 
+            background-color: var(--primary-color); 
+            color: #ffffff; 
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5); 
+            padding: 15px 35px; 
+            border-radius: 50px; 
+            text-decoration: none; 
+            font-weight: 700; 
+            font-size: 1.2em; 
+            transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.7); 
+            border: 2px solid var(--secondary-color); 
+            display: inline-block;
+        }
+        .btn-cta:hover { 
+            background-color: #4886e0; 
+            transform: scale(1.05) translateY(-2px); 
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.9); 
+        }
+        
+        /* Títulos de Sección (Generales) */
+        h2.section-title { font-size: 2.5em; font-weight: 700; color: var(--secondary-color); margin-bottom: 30px; position: relative; width: 100%; text-align: center; }
+        h2.section-title::after { content: ''; position: absolute; left: 50%; bottom: -10px; transform: translateX(-50%); width: 80px; height: 4px; background-color: var(--primary-color); border-radius: 2px; }
+        .intro-text { font-size: 1.1em; color: var(--text-muted); margin-bottom: 40px; line-height: 1.6; max-width: 800px; margin-left: auto; margin-right: auto; }
+        
+        /* PROGRAMAS: Tarjetas */
+        .cards-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-top: 40px; }
+        .card { 
+            background: var(--card-dark); 
+            padding: 30px; 
+            border-radius: var(--border-radius-lg); 
+            box-shadow: var(--shadow-deep); 
+            text-align: left; 
+            transition: transform 0.3s, box-shadow 0.3s; 
+            border-bottom: 5px solid var(--secondary-color); 
+        }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7); border-color: var(--primary-color); }
+        .card i { font-size: 2.5em; color: var(--primary-color); margin-bottom: 15px; display: block; }
+        .card h3 { font-size: 1.4em; font-weight: 700; margin-top: 0; border-bottom: 1px solid #333; padding-bottom: 10px; margin-bottom: 15px; }
+        
+        /* NOSOTROS: Seccion de texto y lista */
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; text-align: left; margin-top: 30px; }
+        .about-grid > div { 
+            background-color: var(--card-dark); 
+            padding: 30px; 
+            border-radius: var(--border-radius-lg); 
+            box-shadow: var(--shadow-deep); 
+            border: 2px solid #333;
+            transition: border-color 0.3s;
+        }
+        .about-grid > div:hover {
+            border-color: var(--secondary-color);
+        }
+        .about-grid ul { list-style: none; padding: 0; }
+        .about-grid ul li { margin-bottom: 12px; font-size: 1em; color: var(--text-dark); }
+        .about-grid ul li i { margin-right: 10px; color: var(--secondary-color); }
+        
+        .icon-advantage {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 250px;
+            text-align: center;
+        }
+        .icon-advantage i {
+            font-size: 5em; 
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+
+        /* ADMISIONES: Formulario */
+        #page-admisiones form { max-width: 600px; margin: 0 auto; text-align: left; width: 100%; padding: 20px; background-color: var(--card-dark); border-radius: var(--border-radius-lg); box-shadow: var(--shadow-deep);}
+        #page-admisiones input, #page-admisiones textarea, #page-admisiones select { 
+            width: 100%; 
+            padding: 15px; 
+            margin-bottom: 20px; 
+            border: 1px solid #333; 
+            border-radius: 8px; 
+            background-color: #2a2a2a; 
+            color: var(--text-dark); 
+            box-sizing: border-box; 
+            font-family: 'Poppins', sans-serif; 
+            font-size: 1em; 
+        }
+        #page-admisiones textarea { resize: vertical; min-height: 100px; }
+        #page-admisiones .btn-form-submit { 
+            width: 100%; 
+            text-align: center; 
+            border: none; 
+            cursor: pointer; 
+            background-color: var(--primary-color); 
+            color: #ffffff; 
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5); 
+            padding: 15px 35px; 
+            border-radius: 50px; 
+            font-weight: 700; 
+            font-size: 1.2em; 
+            transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5); 
+        }
+        #page-admisiones .btn-form-submit:hover { 
+            background-color: #4886e0; 
+            transform: translateY(-2px); 
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.7); 
+        }
+
+
+        /* ----------------------------------- */
+        /* --- FOOTER (APARECE SOLO EN INICIO) --- */
+        /* ----------------------------------- */
+        footer { 
+            position: relative; 
+            z-index: 2;
+            background-color: var(--card-dark); 
+            padding: 40px 5%; 
+            border-top: 3px solid var(--primary-color); 
+            text-align: center; 
+            width: 100%; 
+            box-sizing: border-box; 
+        }
+        .footer-content { 
+            display: flex; 
+            justify-content: space-around; 
+            flex-wrap: wrap; 
+            gap: 30px; 
+            text-align: left; 
+            max-width: 1200px; 
+            margin: 0 auto; 
+        }
+        .footer-column { min-width: 150px; }
+        .footer-column h4 { color: var(--secondary-color); font-size: 1.3em; margin-bottom: 15px; }
+        .footer-column p, .footer-column a { display: block; margin-bottom: 8px; color: var(--text-muted); text-decoration: none; font-size: 0.95em; }
+        .footer-column a:hover { color: var(--primary-color); }
+        .social-links a { font-size: 1.5em; margin-right: 15px; color: var(--primary-color); transition: color 0.2s; }
+        .social-links a:hover { color: var(--secondary-color); }
+        .footer-bottom { margin-top: 40px; padding-top: 20px; border-top: 1px solid #333; font-size: 0.9em; color: var(--text-muted); }
+
+        /* ----------------------------------- */
+        /* --- Responsividad (Mobile) --- */
+        /* ----------------------------------- */
+        .menu-toggle { display: none; }
+        @media (max-width: 900px) {
+            .hero-content h2 { font-size: 2em; }
+            .hero-content p { font-size: 1.2em; }
+            .about-grid { grid-template-columns: 1fr; }
+            .about-grid img { height: 200px; }
+            .page-content { padding-top: calc(var(--header-height) + 10px); }
+            /* Menú de hamburguesa */
+            .nav-links { display: none; flex-direction: column; position: absolute; top: var(--header-height); left: 0; width: 100%; background-color: var(--card-dark); box-shadow: var(--shadow-deep); padding: 20px 0; }
+            .nav-links.open { display: flex; }
+            .menu-toggle { display: block; font-size: 1.5em; background: none; border: none; color: var(--primary-color); cursor: pointer; }
+            nav a { margin: 10px 0; width: 80%; text-align: center; }
+            .footer-content { justify-content: space-around; } 
+            .footer-column { text-align: center; margin: 10px 0; }
+            .icon-advantage { min-height: 150px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo"><h1>ITPLE</h1></div>
+    <nav>
+        <button class="menu-toggle" onclick="toggleMenu()"><i class="fas fa-bars"></i></button>
+        <div class="nav-links" id="navLinks">
+            <a href="#inicio" data-page="inicio" class="active">Inicio</a>
+            <a href="#programas" data-page="programas">Programas</a>
+            <a href="#nosotros" data-page="nosotros">Nosotros</a>
+            <a href="#admisiones" data-page="admisiones">Admisiones</a>
+            
+</div>
+    </nav>
+</header>
+
+<main id="app">
+
+    <section id="page-inicio" class="page-content active"> 
+        <div class="hero-content">
+            <h2>Transformando el Futuro con Tecnología y Excelencia</h2>
+            <p>ITPLE es el instituto líder en formación técnica e ingeniería, preparando a la próxima generación de innovadores.</p>
+            <a href="#admisiones" class="btn-cta">¡Inscríbete Hoy!</a>
+        </div>
+
+        <footer>
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h4>ITPLE</h4>
+                    <p>Instituto de Tecnología y Educación</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Contacto</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> Av. Innovación #123</p>
+                    <p><i class="fas fa-phone"></i> +1 809 555 4321</p>
+                    <p><i class="fas fa-envelope"></i> info@itple.edu</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2025 Todos los derechos reservados. | Diseñado para la excelencia.
+            </div>
+        </footer>
+    </section>
+
+    <section id="page-programas" class="page-content">
+        <h2 class="section-title">Nuestros Programas Académicos</h2>
+        <div class="content-area">
+            <p class="intro-text">Ofrecemos un currículo dinámico y centrado en la práctica, preparando a nuestros estudiantes para los retos del mañana.</p>
+            
+            <div class="cards-container">
+                <div class="card">
+                    <i class="fas fa-code"></i>
+                    <h3>Desarrollo de Software Avanzado</h3>
+                    <p>Enfocado en Full-Stack (MERN/MEAN), DevOps y desarrollo de aplicaciones escalables. Duración: 4 años.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Ciencia de Datos e IA</h3>
+                    <p>Especialización en Machine Learning, minería de datos y visualización. Proyectos con datos reales. Duración: 4 años.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-network-wired"></i>
+                    <h3>Ingeniería de Redes y Cloud</h3>
+                    <p>Administración de infraestructura en la nube (AWS, Azure) y seguridad de redes empresariales. Duración: 3 años.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-bug"></i>
+                    <h3>Análisis de Ciberseguridad</h3>
+                    <p>Hacking ético, gestión de incidentes y normativas de seguridad digital. Certificaciones incluidas. Duración: 3 años.</p>
+                </div>
+            </div>
+            
+            <p style="margin-top: 50px; color: var(--primary-color);">* Todos nuestros programas incluyen prácticas empresariales obligatorias en el último año.</p>
+        </div>
+        </section>
+
+    <section id="page-nosotros" class="page-content">
+        <h2 class="section-title">Nuestra Misión y Visión</h2>
+        <div class="content-area">
+            <p class="intro-text">Somos una institución dedicada a impulsar la excelencia tecnológica y la innovación. Creemos que la educación debe ser el puente directo hacia el futuro del empleo.</p>
+            
+            <div class="about-grid">
+                <div>
+                    <h3>Misión y Valores</h3>
+                    <p style="text-align: left; margin-bottom: 20px;">Formar profesionales íntegros y altamente competentes, capaces de liderar la transformación digital en la región y el mundo.</p>
+                    
+                    <h3>Nuestros Valores</h3>
+                    <ul>
+                        <li><i class="fas fa-lightbulb"></i> **Innovación Continua:** Adaptándonos siempre a las nuevas tecnologías.</li>
+                        <li><i class="fas fa-handshake"></i> **Integridad y Ética Profesional:** Fundamentales para el éxito a largo plazo.</li>
+                        <li><i class="fas fa-star"></i> **Búsqueda de la Excelencia:** En docencia, investigación y proyectos.</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <div class="icon-advantage">
+                        <i class="fas fa-graduation-cap"></i> 
+                        <h3 style="margin-top: 0;">Ventajas de ITPLE</h3>
+                    </div>
+                    <ul>
+                        <li><i class="fas fa-desktop"></i> Laboratorios con **tecnología de punta**.</li>
+                        <li><i class="fas fa-chalkboard-teacher"></i> Convenios con más de **50 empresas** tecnológicas.</li>
+                        <li><i class="fas fa-globe"></i> Programas de **intercambio internacional**.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        </section>
+
+    <section id="page-admisiones" class="page-content">
+        <h2 class="section-title">¡Únete a la Próxima Generación!</h2>
+        <div class="content-area">
+            <p class="intro-text" style="max-width: 600px;">El proceso de admisión está abierto. Completa el siguiente formulario y un asesor se pondrá en contacto contigo en las próximas 24 horas.</p>
+            
+            <form action="#" method="POST">
+                <input type="text" placeholder="Nombre completo" required>
+                <input type="email" placeholder="Correo electrónico" required>
+                <input type="tel" placeholder="Número de teléfono (WhatsApp)" required>
+                
+                <select required>
+                    <option value="">Selecciona tu programa de interés</option>
+                    <option value="software">Desarrollo de Software Avanzado</option>
+                    <option value="datos">Ciencia de Datos e IA</option>
+                    <option value="redes">Ingeniería de Redes y Cloud</option>
+                    <option value="seguridad">Análisis de Ciberseguridad</option>
+                    <option value="otro">Información general / Otro</option>
+                </select>
+
+                <textarea placeholder="¿Alguna pregunta específica o comentario?"></textarea>
+                <button type="submit" class="btn-form-submit">Enviar Solicitud de Admisión</button>
+                <p style="margin-top: 20px; font-size: 0.9em; color: var(--text-muted);">También puedes visitarnos en: Av. Innovación #123 (Horario: 9am - 5pm).</p>
+            </form>
+        </div>
+        </section>
+
+</main>
+
+<script>
+    const pages = document.querySelectorAll('.page-content');
+    const navLinks = document.querySelectorAll('nav a[data-page]');
+    const defaultPage = 'inicio';
+    
+    // Inicia el efecto de zoom suave en el fondo de la página de inicio
+    function startHeroAnimation() {
+        const hero = document.getElementById('page-inicio');
+        if (hero) {
+            // Asegúrate de que la transición se active después de que la página se cargue
+            setTimeout(() => {
+                hero.style.opacity = '1'; 
+            }, 100);
+        }
+    }
+    
+    function navigate() {
+        let hash = window.location.hash.substring(1);
+        
+        if (!hash || !document.getElementById('page-' + hash)) {
+            hash = defaultPage;
+            // Solo actualiza el hash si no está ya en el valor por defecto
+            if (window.location.hash !== '#' + defaultPage) {
+                window.location.hash = hash; 
+            }
+        }
+
+        // Esconde todas las páginas
+        pages.forEach(page => {
+            page.classList.remove('active');
+        });
+
+        // Muestra la página activa
+        const activePage = document.getElementById('page-' + hash);
+        if (activePage) {
+            activePage.classList.add('active');
+            window.scrollTo(0, 0); 
+            if (hash === 'inicio') {
+                startHeroAnimation(); 
+            }
+        }
+
+        // Actualiza el estado activo en la navegación
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('data-page') === hash) {
+                link.classList.add('active');
+            }
+        });
+
+        // Cierra el menú móvil si está abierto
+        const navLinksContainer = document.getElementById('navLinks');
+        navLinksContainer.classList.remove('open');
+    }
+
+    // Escucha cambios en el hash (navegación entre secciones)
+    window.addEventListener('hashchange', navigate);
+
+    // Si no hay hash, establece el valor por defecto
+    if (window.location.hash === '') {
+        window.location.hash = defaultPage;
+    }
+    
+    // Ejecuta la navegación al cargar la página
+    window.addEventListener('load', navigate);
+    
+    // Función para el botón de menú móvil
+    function toggleMenu() {
+        const navLinks = document.getElementById('navLinks');
+        navLinks.classList.toggle('open');
+    }
+</script>
+
+</body>
+</html>
